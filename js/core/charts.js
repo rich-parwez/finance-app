@@ -232,7 +232,7 @@ export function createPriceChart(canvas, options) {
             maxTicksLimit: 6,
             maxRotation: 0,
             color: colors.text,
-            font: { size: 10 },
+            font: { size: 10, family: "'JetBrains Mono', monospace" },
             callback: (value) => axisTime(value, range),
           },
         },

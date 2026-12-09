@@ -20,7 +20,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-ui);
+  font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.55;
   font-feature-settings: "cv11" 1, "ss01" 1;
@@ -51,6 +51,7 @@ h4,
 h5,
 h6 {
   color: var(--text);
+  font-family: var(--font-heading);
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.2;
@@ -206,6 +207,20 @@ table {
   letter-spacing: -0.02em;
 }
 
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
 .text-secondary {
   color: var(--text-secondary);
 }
@@ -216,10 +231,16 @@ table {
 
 .positive {
   color: var(--positive);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 
 .negative {
   color: var(--negative);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 
 .neutral {

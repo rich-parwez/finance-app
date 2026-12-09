@@ -2,6 +2,11 @@ tailwind.config = {
     darkMode: 'class',
     theme: {
         extend: {
+            fontFamily: {
+                heading: ['Outfit', 'sans-serif'],
+                sans: ['IBM Plex Sans', 'sans-serif'],
+                mono: ['JetBrains Mono', 'monospace']
+            },
             colors: {
                 brand: {
                     50: '#F4F6F9',

@@ -58,6 +58,7 @@
 
 .brand-word {
   color: var(--sidebar-text-strong);
+  font-family: var(--font-heading);
   font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.055em;
@@ -394,6 +395,9 @@
   overflow: hidden;
   background: var(--tape-bg);
   border-bottom: 1px solid var(--tape-border);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 
 .market-tape-track {

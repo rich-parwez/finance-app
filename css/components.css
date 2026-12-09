@@ -565,6 +565,7 @@
 
 .card-title {
   color: var(--text);
+  font-family: var(--font-heading);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -605,6 +606,7 @@
   align-items: center;
   gap: 8px;
   color: var(--text);
+  font-family: var(--font-heading);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.02em;

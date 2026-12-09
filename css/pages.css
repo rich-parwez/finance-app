@@ -35,6 +35,7 @@
 
 .page-title {
   color: var(--text);
+  font-family: var(--font-heading);
   font-size: clamp(25px, 2.5vw, 33px);
   font-weight: 600;
   letter-spacing: -0.04em;
@@ -218,6 +219,7 @@
   font-size: 28px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
   letter-spacing: -0.05em;
   line-height: 1;
 }
@@ -405,6 +407,8 @@
   font-family: var(--font-mono);
   font-size: 30px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
   letter-spacing: -0.06em;
   line-height: 1;
 }
@@ -891,6 +895,8 @@
   color: var(--text);
   font-family: var(--font-mono);
   font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
   font-weight: 600;
   letter-spacing: -0.04em;
 }
@@ -983,6 +989,8 @@
   font-family: var(--font-mono);
   font-size: 28px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
   letter-spacing: -0.05em;
 }
 
@@ -1257,6 +1265,8 @@
   font-family: var(--font-mono);
   font-size: clamp(24px, 2.5vw, 32px);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
   letter-spacing: -0.055em;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1334,6 +1344,8 @@
   color: var(--text);
   font-family: var(--font-mono);
   font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
   font-weight: 600;
 }
 
