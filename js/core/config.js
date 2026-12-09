@@ -4,5 +4,5 @@ const isLocal =
   window.location.protocol === "file:";
 
 export const BACKEND_API = isLocal
-  ? "http://localhost:3000/api"
-  : "https://URL-BACKEND-DEPLOY-KAMU.com/api";
+  ? "https://finance-app-backend-xdqb.vercel.app"
+  : "https://finance-app-backend-xdqb.vercel.app";
