@@ -4,5 +4,5 @@ const isLocal =
   window.location.protocol === "file:";
 
 export const BACKEND_API = isLocal
-  ? "https://finance-app-backend-xdqb.vercel.app"
-  : "https://finance-app-backend-xdqb.vercel.app";
+  ? "https://finance-app-backend-xdqb.vercel.app/api"
+  : "https://finance-app-backend-xdqb.vercel.app/api";
