@@ -1,19 +1,192 @@
-/* Modern look: soft glow background, glass cards, hover lift */
-html { scroll-behavior: smooth; }
-::selection { background: rgba(34, 197, 94, .3); }
+/* ============================================================
+   Tickr design tokens
+   Dark-first. Light mode shares the same accent identity.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+
 body {
-    background-image:
-        radial-gradient(900px 420px at 8% -8%, rgba(34, 197, 94, .10), transparent 60%),
-        radial-gradient(700px 420px at 100% 0%, rgba(56, 189, 248, .08), transparent 60%);
-    background-attachment: fixed;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
-aside > div.rounded-2xl, main article.rounded-2xl {
-    backdrop-filter: blur(10px);
-    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #090d16;
+  --bg-subtle: #0b101b;
+  --surface: #0e1421;
+  --surface-2: #141c2b;
+  --surface-3: #192437;
+  --surface-hover: #172133;
+  --surface-inset: #0a0f19;
+
+  --text: #f1f5f9;
+  --text-secondary: #a4b1c5;
+  --text-muted: #74839a;
+  --text-faint: #53617a;
+
+  --border: #1e2a3d;
+  --border-strong: #2a3a52;
+  --border-accent: rgba(79, 140, 255, 0.4);
+
+  --accent: #4f8cff;
+  --accent-hover: #72a4ff;
+  --accent-contrast: #07101f;
+  --accent-soft: rgba(79, 140, 255, 0.12);
+  --accent-soft-border: rgba(79, 140, 255, 0.22);
+
+  --positive: #22c55e;
+  --positive-soft: rgba(34, 197, 94, 0.11);
+  --positive-border: rgba(34, 197, 94, 0.24);
+  --negative: #f05252;
+  --negative-soft: rgba(240, 82, 82, 0.11);
+  --negative-border: rgba(240, 82, 82, 0.24);
+  --warning: #f5a524;
+  --warning-soft: rgba(245, 165, 36, 0.11);
+  --warning-border: rgba(245, 165, 36, 0.24);
+  --info: #38bdf8;
+  --info-soft: rgba(56, 189, 248, 0.11);
+
+  --sidebar-bg: #0b101b;
+  --sidebar-text: #a9b7cc;
+  --sidebar-text-strong: #f1f5f9;
+  --sidebar-border: rgba(148, 163, 184, 0.13);
+  --sidebar-active: rgba(79, 140, 255, 0.13);
+  --sidebar-hover: rgba(148, 163, 184, 0.07);
+
+  --tape-bg: #070b12;
+  --tape-text: #c9d5e6;
+  --tape-border: rgba(148, 163, 184, 0.12);
+
+  --topbar-bg: rgba(9, 13, 22, 0.94);
+  --input-bg: #0b111c;
+  --input-border: #223046;
+  --input-focus: rgba(79, 140, 255, 0.38);
+
+  --overlay: rgba(3, 7, 18, 0.72);
+  --skeleton-base: #151e2e;
+  --skeleton-shine: rgba(255, 255, 255, 0.055);
+  --chart-grid: rgba(148, 163, 184, 0.11);
+  --chart-label: #74839a;
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.025) inset;
+  --shadow-pop: 0 18px 60px rgba(0, 0, 0, 0.48);
+  --shadow-dialog: 0 24px 80px rgba(0, 0, 0, 0.6);
+  --ring: rgba(79, 140, 255, 0.45);
+
+  --spotlight-border: rgba(79, 140, 255, 0.55);
+  --spotlight-glow: rgba(79, 140, 255, 0.09);
+  --grid-dot: rgba(148, 163, 184, 0.08);
 }
-.dark aside > div.rounded-2xl, .dark main article.rounded-2xl { background-color: rgba(30, 41, 59, .55); }
-main article.rounded-2xl:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 14px 32px -14px rgba(34, 197, 94, .35);
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f5f7fb;
+  --bg-subtle: #eef2f8;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #f1f5f9;
+  --surface-hover: #f4f7fb;
+  --surface-inset: #f8fafc;
+
+  --text: #0b1220;
+  --text-secondary: #52627a;
+  --text-muted: #6c7c94;
+  --text-faint: #8b99ad;
+
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-accent: rgba(37, 99, 235, 0.32);
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(37, 99, 235, 0.08);
+  --accent-soft-border: rgba(37, 99, 235, 0.18);
+
+  --positive: #15803d;
+  --positive-soft: rgba(21, 128, 61, 0.08);
+  --positive-border: rgba(21, 128, 61, 0.2);
+  --negative: #b91c1c;
+  --negative-soft: rgba(185, 28, 28, 0.07);
+  --negative-border: rgba(185, 28, 28, 0.18);
+  --warning: #b45309;
+  --warning-soft: rgba(180, 83, 9, 0.08);
+  --warning-border: rgba(180, 83, 9, 0.2);
+  --info: #0369a1;
+  --info-soft: rgba(3, 105, 161, 0.08);
+
+  --sidebar-bg: #0b1220;
+  --sidebar-text: #a9b7cc;
+  --sidebar-text-strong: #f1f5f9;
+  --sidebar-border: rgba(148, 163, 184, 0.13);
+  --sidebar-active: rgba(79, 140, 255, 0.14);
+  --sidebar-hover: rgba(148, 163, 184, 0.08);
+
+  --tape-bg: #0b1220;
+  --tape-text: #c9d5e6;
+  --tape-border: rgba(148, 163, 184, 0.12);
+
+  --topbar-bg: rgba(255, 255, 255, 0.96);
+  --input-bg: #f8fafc;
+  --input-border: #dbe3ee;
+  --input-focus: rgba(37, 99, 235, 0.24);
+
+  --overlay: rgba(15, 23, 42, 0.48);
+  --skeleton-base: #e8edf5;
+  --skeleton-shine: rgba(255, 255, 255, 0.7);
+  --chart-grid: rgba(100, 116, 139, 0.16);
+  --chart-label: #64748b;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-pop: 0 18px 50px rgba(15, 23, 42, 0.16);
+  --shadow-dialog: 0 24px 70px rgba(15, 23, 42, 0.22);
+  --ring: rgba(37, 99, 235, 0.35);
+
+  --spotlight-border: rgba(37, 99, 235, 0.45);
+  --spotlight-glow: rgba(37, 99, 235, 0.06);
+  --grid-dot: rgba(15, 23, 42, 0.07);
 }
-aside > div.rounded-2xl:hover { border-color: rgba(34, 197, 94, .35); }
+
+:root {
+  --font-ui: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --sidebar-width: 248px;
+  --sidebar-collapsed: 76px;
+  --topbar-height: 64px;
+  --tape-height: 34px;
+  --content-max: 1580px;
+  --gutter: clamp(16px, 2.4vw, 32px);
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+
+  --z-sidebar: 60;
+  --z-topbar: 50;
+  --z-popover: 80;
+  --z-overlay: 90;
+  --z-modal: 100;
+  --z-toast: 120;
+
+  --transition-fast: 140ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}

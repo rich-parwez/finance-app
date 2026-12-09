@@ -1,0 +1,22 @@
+{
+  "name": "Tickr — Financial Intelligence Platform",
+  "short_name": "Tickr",
+  "description": "Monitor markets, explore stocks and crypto, read financial news, and convert currencies.",
+  "start_url": "./index.html#/overview",
+  "display": "standalone",
+  "background_color": "#090D16",
+  "theme_color": "#090D16",
+  "icons": [
+    {
+      "src": "web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
