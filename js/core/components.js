@@ -396,7 +396,7 @@ export function openFeedbackModal(defaultCategory = "suggestion") {
         </button>
       </div>
     `,
-    onMount(wrapper) {
+    onMount(wrapper, close) {
       mountIcons(wrapper);
       const form = wrapper.querySelector("#feedbackForm");
       const status = wrapper.querySelector("#feedbackStatus");
@@ -421,7 +421,7 @@ export function openFeedbackModal(defaultCategory = "suggestion") {
             email,
             page: state.ui.currentRoute || "overview",
           });
-          closeModal();
+          close();
           toast("Feedback sent! Thank you for helping improve Tickr.", {
             type: "success",
             icon: "check",
